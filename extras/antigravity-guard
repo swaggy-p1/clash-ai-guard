@@ -1,0 +1,20 @@
+#!/bin/sh
+# Launch Google Antigravity through the Clash mixed port.
+# If Clash is down, the app has no direct fallback: fail closed.
+set -eu
+
+PROXY="${AI_GUARD_PROXY:-http://127.0.0.1:7897}"
+export HTTP_PROXY="$PROXY"
+export HTTPS_PROXY="$PROXY"
+export ALL_PROXY="$PROXY"
+export http_proxy="$PROXY"
+export https_proxy="$PROXY"
+export all_proxy="$PROXY"
+export NO_PROXY="127.0.0.1,localhost,::1"
+export no_proxy="$NO_PROXY"
+
+APP_BIN="${ANTIGRAVITY_BIN:-/home/sun/.local/share/apps/Antigravity-x64/antigravity}"
+
+exec "$APP_BIN" \
+  --proxy-server="$PROXY" \
+  "$@"
